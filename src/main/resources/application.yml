@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  # If you are behind a reverse proxy/ngrok and Spring builds the wrong redirect URL, uncomment:
+  # forward-headers-strategy: native
+
+spring:
+  thymeleaf:
+    cache: false
+
+  security:
+    oauth2:
+      client:
+        registration:
+          pingone:
+            client-id: YOUR_CLIENT_ID
+            client-secret: YOUR_CLIENT_SECRET
+            client-authentication-method: client_secret_basic
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/pingone"
+            scope: openid, profile, email
+        provider:
+          pingone:
+            authorization-uri: https://auth.pingone.com/ENV_ID/as/authorize
+            token-uri:         https://auth.pingone.com/ENV_ID/as/token
+            user-info-uri:     https://auth.pingone.com/ENV_ID/as/userinfo
+            jwk-set-uri:       https://auth.pingone.com/ENV_ID/as/jwks
+            user-name-attribute: sub
